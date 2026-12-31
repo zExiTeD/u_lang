@@ -33,10 +33,10 @@ export enum class token_kind_t : std::uint8_t {
     percent,
     question_mark,
 
-    greate_than,
+    greater_than,
     less_than,
 
-    greate_than_equal_to,
+    greater_than_equal_to,
     less_than_equal_to,
 
     keyword_fn = 0,
@@ -98,5 +98,22 @@ export struct token_t {
         return str;
     }
 };
+
+export token_kind_t is_identifier_a_keyword( std::string_view token_data ) {
+  std::size_t index = -1;
+
+  for( auto [i, val] : std::views::enumerate(keywords) ) {
+    if( val == token_data ) {
+      index = i;
+    }
+  }
+
+  if( index != -1 ) {
+    return static_cast<token_kind_t>( index );
+  } else {
+    return token_kind_t::invalid;
+  }
+
+}
 
 }
