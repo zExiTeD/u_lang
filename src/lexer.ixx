@@ -58,6 +58,14 @@ namespace lexer {
                            insert_token( token::token_kind_t::less_than, m_source_file.substr( m_position, 1) ); 
                          }
                        } break;
+            case '=' : {
+                         if( read_next_source_byte() == '=' ) {
+                           insert_token( token::token_kind_t::equality, m_source_file.substr( m_position, 2) ); 
+                           increment_source_position();
+                         } else {
+                           insert_token( token::token_kind_t::equal, m_source_file.substr( m_position, 1) ); 
+                         }
+                       } break;
             case '\"': {
                          std::string_view token_data = scan_string_literal();
                          insert_token( token::token_kind_t::string_literal, token_data);
