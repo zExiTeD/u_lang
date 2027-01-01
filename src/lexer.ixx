@@ -111,20 +111,23 @@ namespace lexer {
       }
 
       void increment_source_position() {
-        if( has_reached_end_of_source() ) {
-          return;
-        } else {
+          if( has_reached_end_of_source() ) {
+              return;
+          }
+      
           m_position += 1;
-          m_current_char = m_source_file[ m_position ];
-        }
+      
+          if( !has_reached_end_of_source() ) {
+              m_current_char = m_source_file[m_position];
+          }
       }
 
       char read_next_source_byte() {
-        if( has_reached_end_of_source() ) {
-          return '\0';
-        } else {
-          return m_source_file[ m_position + 1];
-        }
+          if( m_position + 1 >= m_source_file.length() ) {
+              return '\0';
+          }
+      
+          return m_source_file[m_position + 1];
       }
 
       void skip_consecutive_whitespace() {

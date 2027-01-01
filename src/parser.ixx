@@ -4,7 +4,10 @@ import std;
 import token;
 import lexer;
 
-namespace lexer {
+namespace parser {
+
+  struct expression_t;
+  struct statement_t ;
 
   enum class unary_operator_t : std::uint8_t {
     op_plus,
@@ -43,22 +46,84 @@ namespace lexer {
     op_bitshift_right,
   };
 
-  struct binary_expression {
-    expression_t* left;
-    expression_t* right;
-    token::token_kind_t op;
+
+  struct binary_expression_t {
+      expression_t* left;
+      expression_t* right;
+      binary_operator_t op;
   };
-
-  struct unary_expression {
-    token::token_kind_t op;
-    expression_t* operand;
-  };
-
-  union expression_t {};
-  union statement_t  {};
-
   
-  struct lexer_t {};
+  struct unary_expression_t {
+      unary_operator_t op;
+      expression_t* operand;
+  };
+  
+  struct integer_literal_t {
+      std::int64_t value;
+  };
+  
+  struct identifier_expression_t {
+      std::string_view name;
+  };
+
+  struct function_call_expression_t {
+      expression_t* callee;
+      std::pmr::vector<expression_t*> arguments;
+  };
+  
+  struct expression_t {
+      std::variant<
+          integer_literal_t,
+          identifier_expression_t,
+          function_call_expression_t,
+          unary_expression_t,
+          binary_expression_t
+      > value;
+  };
+
+  struct statement_t  {};
+
+struct parser_t {
+    std::span<const token::token_t> m_tokens;
+    std::pmr::vector<statement_t>   m_statements;
+    std::size_t                     m_position = 0;
+
+    parser_t(
+        std::span<const token::token_t> tokens,
+        std::pmr::memory_resource* memory_resource
+    )
+        : m_tokens(tokens),
+          m_statements(memory_resource) {}
+
+
+    void parse_program() {
+
+      while( ! is_at_the_end() ) {
+        parse_statement();
+      }
+      
+    }
+  private:
+    bool is_at_the_end () {
+      return m_position >= m_tokens.size();
+    }
+
+    token::token_t peek_current_token () {
+      return m_tokens[ m_position ];
+    }
+
+    void advance () {
+      m_position += 1;
+    }
+
+    void parse_statement() {
+      auto itoken = peek_current_token();
+
+      switch( itoken ) {
+      }
+    }
+
+};
 
 
 }

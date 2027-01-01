@@ -2,3 +2,5 @@ build
 compile.bat
 main.exe
 main.obj
+gcm.cache
+Makefile
